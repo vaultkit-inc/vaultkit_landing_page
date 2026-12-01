@@ -11,7 +11,7 @@ export function Header() {
         <a href="#top" className="text-ink no-underline" aria-label="VaultKit home">
           <Logo />
         </a>
-        <span className="ml-1.5 font-mono text-label text-muted">{header.version}</span>
+        <span className="ml-1.5 font-mono text-meta text-muted">{header.version}</span>
       </div>
       <nav aria-label="Main" className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-spec">
         {resolveLinks(header.links).map((link) => (
