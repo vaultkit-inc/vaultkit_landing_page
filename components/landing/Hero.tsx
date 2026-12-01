@@ -19,10 +19,10 @@ export function Hero() {
         </h1>
         <p className="m-0 max-w-[560px] text-lead text-ink-soft">{hero.body}</p>
         <div className="flex flex-wrap gap-3">
-          <PartnerButton variant="ink" />
-          <Button href={siteConfig.docsUrl} variant="outline">
-            {hero.specLabel}
+          <Button href={siteConfig.agentSetupUrl} variant="ink">
+            {hero.setupLabel}
           </Button>
+          <PartnerButton variant="outline" />
         </div>
       </div>
       <SpecTable rows={hero.spec} label={hero.specTableLabel} className={cn("py-12 sm:pt-hero sm:pb-16", gutter)} />
