@@ -17,7 +17,7 @@ export function Hero() {
           <br />
           <em className="font-normal">{headline.emphasis}</em>
         </h1>
-        <p className="m-0 max-w-[560px] text-lead text-ink-soft">{hero.body}</p>
+        <p className="m-0 max-w-[600px] text-lead text-ink-soft">{hero.body}</p>
         <div className="flex flex-wrap gap-3">
           <Button href={siteConfig.agentSetupUrl} variant="ink">
             {hero.setupLabel}

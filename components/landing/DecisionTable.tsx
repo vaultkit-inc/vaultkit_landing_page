@@ -1,4 +1,5 @@
 import { incident, type Decision } from "@/content/landing"
+import { resolveLinks } from "@/lib/links"
 import { cn } from "@/lib/utils"
 import { gutter } from "@/components/ui/Frame"
 import { SectionHeading } from "@/components/ui/SectionHeading"
@@ -27,17 +28,17 @@ export function DecisionTable() {
 
       {/* Scrolls sideways inside its frame on narrow screens; focusable so keyboards can scroll it. */}
       <div role="region" aria-labelledby={`${id}-caption`} tabIndex={0} className="overflow-x-auto border border-rule-strong">
-        <table className="w-full min-w-[820px] border-collapse text-small">
+        <table className="w-full min-w-[960px] border-collapse text-small">
           <caption id={`${id}-caption`} className="sr-only">
             {incident.caption}
           </caption>
           <thead>
-            <tr className="text-left font-mono text-meta text-muted">
+            <tr className="text-left font-mono text-label text-muted">
               {columns.map((label, i) => (
                 <th
                   key={label}
                   scope="col"
-                  className={cn("border-b border-rule-strong px-4 py-2.5 font-medium", ["w-[30%]", "w-[30%]", "w-[16%]", ""][i])}
+                  className={cn("border-b border-rule-strong px-4 py-2.5 font-medium", ["w-[22%]", "w-[38%]", "w-[11%]", ""][i])}
                 >
                   {label}
                 </th>
@@ -61,7 +62,14 @@ export function DecisionTable() {
         </table>
       </div>
 
-      <p className="m-0 font-mono text-label text-muted">{incident.footnote}</p>
+      <p className="m-0 flex flex-wrap gap-x-2 font-mono text-label text-muted">
+        <span>{incident.footnote.lead}</span>
+        {resolveLinks([incident.footnote.link]).map((link) => (
+          <a key={link.label} href={link.href} className="text-ink no-underline hover:underline">
+            {link.label}
+          </a>
+        ))}
+      </p>
     </section>
   )
 }
