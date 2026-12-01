@@ -17,8 +17,9 @@
   --color-paper-raised: #fbfaf6;
   --color-code: #1b1a17;
 
-  /* Text. muted is darkened from the design's #77736A (4.2:1 on paper) to
-     6.1:1 on paper and 6.6:1 on paper-raised, so 14px meta lines read easily. */
+  /* Text. muted is darkened twice from the design's #77736A (4.2:1 on paper):
+     #6B675E only just passed AA for the small mono meta lines, footnotes and
+     labels, so it is now #5E5A51 (6.1:1 on paper, 6.6:1 on paper-raised). */
   --color-ink: #1b1a17;
   --color-ink-soft: #4a4740;
   --color-muted: #5e5a51;
@@ -35,7 +36,7 @@
   --color-on-accent: #ffffff;
 
   /* Decisions. allow and approval are a shade darker than the design's
-     #15803D / #B45309 (4.5:1 on paper) so small labels pass AA. */
+     #15803D / #B45309 (4.5:1 on paper) so 12px labels pass AA. */
   --color-allow: #15783a;
   --color-mask: #1d4ed8;
   --color-approval: #a84d08;
@@ -61,21 +62,20 @@
   --text-heading-sm--line-height: 2.125rem;
   --text-title: 1.5rem;
   --text-title--line-height: 1.875rem;
-  /* Readable floor: sans body 17px, nothing below 14px. Mono reads thinner
-     than sans at the same size, so code (snippet) sits one step above the
-     16px sans it appears next to, and mono labels stop at 14px. */
-  --text-lead: 1.1875rem;
-  --text-lead--line-height: 1.875rem;
-  --text-body: 1.0625rem;
-  --text-body--line-height: 1.6875rem;
-  --text-small: 1rem;
-  --text-small--line-height: 1.5625rem;
-  --text-spec: 0.9375rem;
-  --text-spec--line-height: 1.5rem;
-  --text-snippet: 1.0625rem;
-  --text-snippet--line-height: 1.625rem;
-  --text-label: 0.875rem;
-  --text-label--line-height: 1.25rem;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.8125rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.625rem;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.375rem;
+  --text-spec: 0.8125rem;
+  --text-spec--line-height: 1.375rem;
+  --text-snippet: 0.78125rem;
+  --text-snippet--line-height: 1.25rem;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.125rem;
+  --text-meta: 0.71875rem;
+  --text-meta--line-height: 1.125rem;
 
   /* Spacing and layout */
   --spacing-gutter: 1.75rem;

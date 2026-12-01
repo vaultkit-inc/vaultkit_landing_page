@@ -8,9 +8,9 @@ type ComparisonProps = { label: string; code: string; body: string; highlight?: 
 function Comparison({ label, code, body, highlight }: ComparisonProps) {
   return (
     <div className={cn("flex flex-col gap-2 py-7", gutter, highlight && "bg-paper-raised")}>
-      <h3 className={cn("m-0 font-mono text-label font-medium", highlight ? "text-accent" : "text-muted")}>{label}</h3>
+      <h3 className={cn("m-0 font-mono text-meta font-normal", highlight ? "text-accent" : "text-muted")}>{label}</h3>
       {/* Wraps instead of scrolling: these read as sentences, not code to copy. */}
-      <code className="font-mono text-snippet break-words whitespace-pre-wrap">{code}</code>
+      <code className="font-mono text-small break-words whitespace-pre-wrap">{code}</code>
       <p className="m-0 text-small text-ink-soft">{body}</p>
     </div>
   )
