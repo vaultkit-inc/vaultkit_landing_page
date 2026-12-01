@@ -1,4 +1,5 @@
 import { howItFits, type Step } from "@/content/landing"
+import { resolveLinks } from "@/lib/links"
 import { cn } from "@/lib/utils"
 import { CodeBlock } from "@/components/ui/CodeBlock"
 import { gutter } from "@/components/ui/Frame"
@@ -15,7 +16,21 @@ function StepCard({ step }: { step: Step }) {
         {step.title}
       </h3>
       <p className="m-0 text-small text-ink-soft">{step.note}</p>
-      <CodeBlock code={step.code} label={step.codeLabel} />
+      <CodeBlock code={step.code} label={step.codeLabel} wrap={Boolean(step.alternatives)} />
+      {step.alternatives && (
+        <>
+          <p className="m-0 mt-2 text-small text-ink-soft">{step.alternatives.note}</p>
+          <CodeBlock code={step.alternatives.code} label={step.alternatives.codeLabel} />
+          <p className="m-0 flex flex-wrap gap-x-[18px] gap-y-2 font-mono text-label text-muted">
+            <span>docs:</span>
+            {resolveLinks(step.alternatives.links).map((link) => (
+              <a key={link.label} href={link.href} className="text-ink no-underline hover:underline">
+                {link.label}
+              </a>
+            ))}
+          </p>
+        </>
+      )}
     </li>
   )
 }

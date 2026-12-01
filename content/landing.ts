@@ -12,7 +12,35 @@ export type UseCase = { id: string; label: string }
 export type SpecRow = { term: string; value: string }
 export type Decision = "allow" | "mask" | "approval" | "deny"
 export type DecisionRow = { ask: string; aql: string; decision: Decision; label: string; result: string }
-export type Step = { n: string; title: string; note: string; code: string; codeLabel: string }
+export type Step = {
+  n: string
+  title: string
+  note: string
+  code: string
+  codeLabel: string
+  /** Other ways to do the same step, shown under the main snippet. */
+  alternatives?: { note: string; code: string; codeLabel: string; links: NavLink[] }
+}
+
+/**
+ * Current releases, in one place. The header badge and the setup section read
+ * these. Control plane: the latest tag on vaultkit-inc/vaultkit (its VERSION
+ * file). vkit: the `vaultkit` gem on RubyGems.
+ */
+export const versions = {
+  controlPlane: "0.14.0-alpha",
+  vkit: "2.0.0",
+}
+
+/** "0.14.0-alpha" → "v0.14 · alpha" */
+function versionBadge(version: string) {
+  const [numbers, stage] = version.split("-")
+  const [major, minor] = numbers.split(".")
+  return stage ? `v${major}.${minor} · ${stage}` : `v${major}.${minor}`
+}
+
+/** The line a person pastes into their coding agent. setup.md is written for agents. */
+export const agentSetupPrompt = "Set up VaultKit for this project by following https://docs.vaultkit.io/setup.md"
 
 export const headline = { lead: "Authorize the query,", emphasis: "not just the credential." }
 
@@ -26,8 +54,7 @@ export const meta = {
 export const partnerCtaLabel = "Become a design partner"
 
 export const header = {
-  // Matches the control plane's VERSION (0.9.2-alpha).
-  version: "v0.9 · alpha",
+  version: versionBadge(versions.controlPlane),
   links: [
     { label: "docs", configKey: "docsUrl" },
     { label: "github", configKey: "githubUrl" },
@@ -38,7 +65,7 @@ export const header = {
 export const hero = {
   marker: "§0 · Runtime access control for AI agents",
   body: "Agents ask questions nobody planned for. VaultKit decides each one before it runs: allow, mask, require a person's approval, or deny. Policy lives in git. Credentials stay with VaultKit.",
-  specLabel: "read the spec →",
+  setupLabel: "Set it up",
   specTableLabel: "VaultKit at a glance",
   spec: [
     { term: "deploys", value: "self-hosted, next to your data" },
@@ -52,9 +79,21 @@ export const hero = {
   ] satisfies SpecRow[],
 }
 
+export const agentSetup = {
+  id: "setup",
+  marker: "§1 · Set it up with your agent",
+  heading: "One line to set it up.",
+  codeLabel: "The prompt to paste into your coding agent",
+  copyLabel: "Copy",
+  copiedLabel: "Copied",
+  note: "Paste into Claude Code or Cursor. You approve each step in your browser and type your own secrets; the agent never sees your database password or its own token.",
+  versions: `control plane ${versions.controlPlane} · vkit ${versions.vkit}`,
+  guideLabel: "what it does, step by step →",
+}
+
 export const incident = {
   id: "incident",
-  marker: "§1 · One incident, three questions",
+  marker: "§2 · One incident, three questions",
   heading: "Same agent, same table. Three different answers.",
   context: "incident-bot · INC-123 · production",
   caption: "Three requests from one agent during one incident, and what VaultKit decided for each",
@@ -87,7 +126,7 @@ export const incident = {
 
 export const grants = {
   id: "grants",
-  marker: "§2 · Why roles aren't enough",
+  marker: "§3 · Why roles aren't enough",
   heading: "A role is a standing permission. A grant is one answer.",
   body: "Keep your database roles and IAM. They decide who may connect. VaultKit decides what a specific question may return, and remembers why it was asked.",
   role: {
@@ -104,15 +143,15 @@ export const grants = {
 
 export const howItFits = {
   id: "how",
-  marker: "§3 · How it fits",
+  marker: "§4 · How it fits",
   heading: "Configure it from the terminal. Review it in a pull request.",
   steps: [
     {
       n: "01",
       title: "Connect a datasource",
-      note: "VaultKit holds the credential and runs queries next to your data.",
+      note: "VaultKit holds the credential and runs queries next to your data. You type the password in your own terminal.",
       codeLabel: "Terminal commands to register and scan a Postgres datasource",
-      code: "$ vkit datasource add --id prod_db …\n$ vkit scan prod_db --mode apply",
+      code: "$ vkit datasource add --id prod_db … \\\n    --password-prompt\n$ vkit scan prod_db --mode apply",
     },
     {
       n: "02",
@@ -124,22 +163,39 @@ export const howItFits = {
     {
       n: "03",
       title: "Point your agents at it",
-      note: "MCP, Python SDK or CLI. No database password in the agent.",
-      codeLabel: "MCP client configuration for vaultkit-mcp",
-      code: '"vaultkit": {\n  "command": "vaultkit-mcp",\n  "env": {\n    "VAULTKIT_BASE_URL": "https://…",\n    "VAULTKIT_ORG": "acme",\n    "VAULTKIT_TOKEN": "…"\n  }\n}',
+      note: "Recommended: paste one line into your coding agent. It installs vkit, connects your database, deploys policy packs and writes the MCP config.",
+      codeLabel: "The prompt to paste into your coding agent",
+      code: agentSetupPrompt,
+      alternatives: {
+        note: "Or by hand: add the MCP server yourself, or use the Python SDK or the CLI. No database password in the agent.",
+        codeLabel: "MCP client configuration for vaultkit-mcp",
+        links: [
+          { label: "MCP", configKey: "mcpDocsUrl" },
+          { label: "Python SDK", configKey: "sdkDocsUrl" },
+          { label: "CLI", configKey: "cliDocsUrl" },
+        ],
+        code: '"vaultkit": {\n  "command": "vaultkit-mcp",\n  "env": {\n    "VAULTKIT_BASE_URL": "https://…",\n    "VAULTKIT_ORG": "acme",\n    "VAULTKIT_TOKEN": "…"\n  }\n}',
+      },
     },
   ] satisfies Step[],
 }
 
 export const partner = {
   id: "partner",
-  marker: "§4 · Design partners",
+  marker: "§5 · Design partners",
   heading: { lead: "Running agents on production data?", emphasis: "Let's talk." },
   body: "A small number of teams, hands-on setup with the founder, and a direct say in the roadmap.",
 }
 
 export const footer = {
   brand: "vaultkit",
+  license: {
+    lead: "The",
+    cli: { label: "CLI", href: "https://github.com/vaultkit-inc/vaultkitcli" },
+    and: "and",
+    sdk: { label: "Python SDK", href: "https://github.com/vaultkit-inc/vaultkit-sdk-python" },
+    rest: "are MIT licensed. The control plane is free during the alpha.",
+  },
   links: [
     { label: "docs", configKey: "docsUrl" },
     { label: "github", configKey: "githubUrl" },

@@ -10,6 +10,17 @@ export function Footer() {
   const { contactEmail } = siteConfig
   return (
     <footer className={cn("flex flex-wrap justify-between gap-5 pt-5 pb-10 font-mono text-label text-muted", gutter)}>
+      <p className="m-0 basis-full">
+        {footer.license.lead}{" "}
+        <a href={footer.license.cli.href} className={link}>
+          {footer.license.cli.label}
+        </a>{" "}
+        {footer.license.and}{" "}
+        <a href={footer.license.sdk.href} className={link}>
+          {footer.license.sdk.label}
+        </a>{" "}
+        {footer.license.rest}
+      </p>
       <p className="m-0">
         {footer.brand}
         {contactEmail && (
