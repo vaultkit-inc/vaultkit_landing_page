@@ -82,7 +82,7 @@ export function DesignPartnerForm({ onSent }: { onSent: () => void }) {
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <p className="m-0 max-w-[300px] font-mono text-meta text-muted">{copy.privacy}</p>
+        <p className="m-0 max-w-[300px] font-mono text-label text-muted">{copy.privacy}</p>
         <Button type="submit" variant="accent" loading={status === "pending"}>
           {status === "pending" ? copy.pending : copy.submit}
         </Button>

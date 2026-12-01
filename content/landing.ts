@@ -121,7 +121,7 @@ export const incident = {
       result: "held for data_owner.\nada approves → this exact\nquery runs, for 1h.",
     },
   ] satisfies DecisionRow[],
-  footnote: "Illustrative. Run it yourself: make demo.",
+  footnote: { lead: "Illustrative. Try it yourself:", link: { label: "set it up with your agent →", configKey: "agentSetupUrl" } satisfies NavLink },
 }
 
 export const grants = {
