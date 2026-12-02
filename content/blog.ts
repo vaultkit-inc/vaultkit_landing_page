@@ -28,6 +28,8 @@ export const blogPost = {
     button: "Read the docs",
   },
   nextLabel: "Next post",
+  /** Screen-reader text after an external link in a post body; sighted readers see "↗". */
+  newTabLabel: "(opens in a new tab)",
 }
 
 export const rss = {
