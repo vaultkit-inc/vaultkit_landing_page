@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from "react"
 import { Lexer, type Token, type Tokens } from "marked"
+import { siteConfig } from "@/lib/config"
 import { cn } from "@/lib/utils"
 import { PostCodeBlock } from "./PostCodeBlock"
 
@@ -171,7 +172,7 @@ function inlineToken(token: Token): ReactNode {
       return <br />
     case "link": {
       const t = token as Tokens.Link
-      const external = /^https?:\/\//.test(t.href) && !t.href.startsWith("https://www.vaultkit.io")
+      const external = /^https?:\/\//.test(t.href) && !t.href.startsWith(siteConfig.siteUrl)
       return (
         <a href={t.href} title={t.title ?? undefined} className={link} {...(external ? { rel: "noopener" } : {})}>
           {inline(t.tokens)}

@@ -9,7 +9,7 @@ export const blogNavLink = { label: "blog", href: "/blog" } satisfies NavLink
 export const blogIndex = {
   marker: "§ Blog",
   heading: "Notes on agents and data access",
-  lead: "How to let AI agents query production data without handing them the keys.",
+  lead: "What we've learned letting AI agents query production data.",
   /** <title> and meta description for /blog. */
   title: "Blog · VaultKit",
   description: "Notes from VaultKit on giving AI agents safe, audited access to production databases.",
