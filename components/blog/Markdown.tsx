@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from "react"
 import { Lexer, type Token, type Tokens } from "marked"
 import { siteConfig } from "@/lib/config"
+import { blogPost } from "@/content/blog"
 import { cn } from "@/lib/utils"
 import { PostCodeBlock } from "./PostCodeBlock"
 
@@ -20,6 +21,22 @@ export function slugify(text: string) {
     .replace(/<[^>]+>/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
+}
+
+const siteHosts = new Set(["www.vaultkit.io", "vaultkit.io"])
+
+/**
+ * An absolute http(s) link to any host but www.vaultkit.io or vaultkit.io.
+ * Relative links, #anchors and mailto: stay in the same tab. docs.vaultkit.io
+ * is a different host, so it counts as external.
+ */
+export function isExternal(href: string) {
+  try {
+    const url = new URL(href, siteConfig.siteUrl)
+    return (url.protocol === "http:" || url.protocol === "https:") && !siteHosts.has(url.hostname)
+  } catch {
+    return false
+  }
 }
 
 const prose = "m-0 max-w-[70ch] text-body text-ink"
@@ -172,10 +189,24 @@ function inlineToken(token: Token): ReactNode {
       return <br />
     case "link": {
       const t = token as Tokens.Link
-      const external = /^https?:\/\//.test(t.href) && !t.href.startsWith(siteConfig.siteUrl)
+      const external = isExternal(t.href)
       return (
-        <a href={t.href} title={t.title ?? undefined} className={link} {...(external ? { rel: "noopener" } : {})}>
+        <a
+          href={t.href}
+          title={t.title ?? undefined}
+          className={link}
+          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        >
           {inline(t.tokens)}
+          {external && (
+            <>
+              {/* inline-block so the link underline doesn't run under the arrow */}
+              <span aria-hidden="true" className="ml-0.5 inline-block text-muted no-underline">
+                ↗
+              </span>
+              <span className="sr-only"> {blogPost.newTabLabel}</span>
+            </>
+          )}
         </a>
       )
     }
