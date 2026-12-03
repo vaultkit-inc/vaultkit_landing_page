@@ -47,7 +47,7 @@ GRANT SELECT ON orders, products TO agent_ro;
 GRANT SELECT (id, plan, country, created_at) ON customers TO agent_ro;
 ```
 
-The [grants](https://www.postgresql.org/docs/current/ddl-priv.html) are what actually protect you here. `statement_timeout` and `default_transaction_read_only` are defaults, not limits: anything that can run SQL as this role can change them with a `SET`. They're useful for catching mistakes, not for stopping someone trying.
+The [grants](https://www.postgresql.org/docs/current/ddl-priv.html) are what actually protect you here. `statement_timeout` and `default_transaction_read_only` are defaults, not limits: anything that can run SQL as this role can change them with a `SET`. It doesn't even take a query: a connection string with `options=-c statement_timeout=0` overrides the role's setting before the first statement runs, and nothing shows up in the logs, as [https://lnkd.in/p/gXmzS_qn](CHRISTOPHE_POST_LINK). They're useful for catching mistakes, not for stopping someone trying.
 
 Don't stop at checking what you granted, either. A role can pick up more access than you gave it directly: from roles it's a member of, from grants to `PUBLIC`, from owning objects, or from `SECURITY DEFINER` functions it can call. I built an open-source tool, [agent-db-scan](https://github.com/vaultkit-inc/agent-db-scan), to check what a credential can really do, because reading the grants yourself misses these.
 
@@ -165,6 +165,6 @@ A setup I'd be comfortable with for most teams: a replica, a dedicated read-only
 - Hide or mask PII columns: emails, names, addresses, anything payment related.
 - Log every query along with who started the session and why.
 - Prefer access that expires over a password that lives forever, and rotate the one you have.
-- Test it before you trust it, on staging or a throwaway copy, never production. Try an `INSERT`, `SELECT * FROM customers`, a stacked statement like `SELECT 1; DELETE FROM orders`, and `set_config`. Every one should fail. Then run a few queries the agent is supposed to answer and make sure those still work.
+- Test it before you trust it, on staging or a throwaway copy, never production. Try an `INSERT`, `SELECT * FROM customers`, and a stacked statement like `SELECT 1; DELETE FROM orders`. Every one should fail. Then try `set_config` on any setting your policies rely on: the call itself will succeed, so check that it doesn't change what the agent can see. Then run a few queries the agent is supposed to answer and make sure those still work.
 
 If you're wiring agents up to production data and want to compare notes, I'm at founders@vaultkit.io.
