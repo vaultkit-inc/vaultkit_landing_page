@@ -47,7 +47,7 @@ GRANT SELECT ON orders, products TO agent_ro;
 GRANT SELECT (id, plan, country, created_at) ON customers TO agent_ro;
 ```
 
-The [grants](https://www.postgresql.org/docs/current/ddl-priv.html) are what actually protect you here. `statement_timeout` and `default_transaction_read_only` are defaults, not limits: anything that can run SQL as this role can change them with a `SET`. It doesn't even take a query: a connection string with `options=-c statement_timeout=0` overrides the role's setting before the first statement runs, and nothing shows up in the logs, as [https://lnkd.in/p/gXmzS_qn](CHRISTOPHE_POST_LINK). They're useful for catching mistakes, not for stopping someone trying.
+The [grants](https://www.postgresql.org/docs/current/ddl-priv.html) are what actually protect you here. `statement_timeout` and `default_transaction_read_only` are defaults, not limits: anything that can run SQL as this role can change them with a `SET`. It doesn't even take a query: a connection string with `options=-c statement_timeout=0` overrides the role's setting before the first statement runs, and nothing shows up in the logs, as [Christophe Pettus pointed out](https://lnkd.in/p/gXmzS_qn). They're useful for catching mistakes, not for stopping someone trying.
 
 Don't stop at checking what you granted, either. A role can pick up more access than you gave it directly: from roles it's a member of, from grants to `PUBLIC`, from owning objects, or from `SECURITY DEFINER` functions it can call. I built an open-source tool, [agent-db-scan](https://github.com/vaultkit-inc/agent-db-scan), to check what a credential can really do, because reading the grants yourself misses these.
 
