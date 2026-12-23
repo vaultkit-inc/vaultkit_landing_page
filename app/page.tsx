@@ -1,5 +1,6 @@
 import { AgentSetup } from "@/components/landing/AgentSetup"
 import { DecisionTable } from "@/components/landing/DecisionTable"
+import { DemoVideo } from "@/components/landing/DemoVideo"
 import { Footer } from "@/components/landing/Footer"
 import { Header } from "@/components/landing/Header"
 import { Hero } from "@/components/landing/Hero"
@@ -24,6 +25,7 @@ export default function LandingPage() {
         </div>
         <main id="main">
           <Hero />
+          <DemoVideo />
           <AgentSetup />
           <DecisionTable />
           <RoleVsGrant />

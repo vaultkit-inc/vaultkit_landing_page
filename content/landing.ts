@@ -79,6 +79,17 @@ export const hero = {
   ] satisfies SpecRow[],
 }
 
+export const demoVideo = {
+  id: "demo",
+  marker: "Demo",
+  heading: "See it in 2 minutes",
+  body: "An agent investigates a failed payment. VaultKit answers, masks, waits for approval, and refuses.",
+  src: "/demo/vaultkit-demo.mp4",
+  poster: "/demo/vaultkit-demo-poster.jpg",
+  label:
+    "Silent VaultKit demo with on-screen captions. An agent gets payment failure totals, waits for a person to approve a customer query and gets it back with emails and phone numbers masked, sees no rows for another merchant's data, and is refused a lookup by email.",
+}
+
 export const agentSetup = {
   id: "setup",
   marker: "§1 · Set it up with your agent",
